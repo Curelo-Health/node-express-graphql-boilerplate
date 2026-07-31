@@ -68,11 +68,17 @@ Invariants:
   `package.json` name/version, strips `bin`/`files`, runs `git init`, prints steps).
 - `package.json` has `bin`, `files` allowlist, `keywords`, `license` (MIT), `engines`.
 
-**Remaining (needs your action / creds):**
-1. First commit: `git commit -m "feat: initial boilerplate + scaffold CLI"`.
-2. Finalize `package.json`:
-   - Confirm `name` free on npm, or scope it (`@<org>/...`). `node-express-graphql-boilerplate` may be taken.
-   - Add `"repository"` (GitHub URL) + `"author"`.
+**Done (this session):**
+- First commit `bcca863` created; branch renamed `master` → `main` (matches CI trigger).
+- npm name `node-express-graphql-boilerplate` confirmed **FREE** (registry 404). Kept unscoped.
+- `author` added. `repository.url` set to a `<your-user-or-org>` placeholder (UNCOMMITTED).
+
+**Remaining (needs your creds — no `gh` CLI, npm not logged in here):**
+1. Edit `package.json` `repository.url` to the real GitHub URL, then
+   `git add package.json && git commit -m "chore: add author + repository metadata"`.
+2. Create the GitHub repo, then `git remote add origin <url>` + `git push -u origin main`
+   (CI runs on push).
+3. `npm login` then `npm publish` (`--access public` only if you scope the name).
    - **Decision (locked): Scaffold CLI.** Add a `bin/` entry (e.g.
      `create-node-express-graphql`) that copies this template tree into a target
      dir, runs `git init`, and prints next steps. Register via `"bin"` in

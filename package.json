@@ -9,6 +9,7 @@
   },
   "files": [
     "bin/",
+    "scripts/",
     "src/",
     "prisma/",
     "docs/",
@@ -29,13 +30,18 @@
     "scaffold"
   ],
   "license": "MIT",
+  "author": "Ganesh Ray <ganesh.ray@curelohealth.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ganeshray-curelo/node-express-graphql-boilerplate.git"
+  },
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "postinstall": "prisma generate",
+    "postinstall": "node scripts/postinstall.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
