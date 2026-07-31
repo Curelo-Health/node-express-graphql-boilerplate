@@ -3,26 +3,6 @@
 Scaffold a production-ready **Node.js + Express + GraphQL + Prisma** project with
 a battle-tested folder structure — one command, no unnecessary files.
 
-## Usage
-
-```bash
-npx node-express-graphql-boilerplate my-app
-cd my-app
-cp .env.example .env      # set DATABASE_URL
-npm install
-npm run prisma:migrate
-npm run dev
-```
-
-That's it. The generated project ships with:
-
-- Layered structure (`config`/`controllers`/`routes`/`services`/`models`/`middlewares`/`utils`)
-  plus a peer `graphql/` layer — business logic lives in exactly one place per resource.
-- Prisma data-access layer (only `models/` touch the DB client).
-- ESLint config with **PROD-failure guards** + spacing/hygiene rules.
-- A husky `pre-push` hook and GitHub Actions CI that run the lint gate.
-- Architecture docs (`docs/ARCHITECTURE.md`) and per-resource checklists.
-
 ## Quick setup script
 
 Prefer one interactive command over typing each step by hand? Run
