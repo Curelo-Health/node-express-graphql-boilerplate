@@ -23,6 +23,21 @@ That's it. The generated project ships with:
 - A husky `pre-push` hook and GitHub Actions CI that run the lint gate.
 - Architecture docs (`docs/ARCHITECTURE.md`) and per-resource checklists.
 
+## Quick setup script
+
+Prefer one interactive command over typing each step by hand? Run
+[`create-project.sh`](./create-project.sh) from this repo:
+
+```bash
+curl -O https://raw.githubusercontent.com/ganeshray-curelo/node-express-graphql-boilerplate/main/create-project.sh
+chmod +x create-project.sh
+./create-project.sh
+```
+
+It asks for a project name and a `DATABASE_URL`, then runs the `degit`,
+`.env` setup, `npm install`, and (optionally) `prisma migrate dev` steps for
+you.
+
 ## What gets copied
 
 Only the contents of the bundled `template/` directory land in your project.
@@ -36,7 +51,7 @@ Prefer no npm at all? This repo also works with:
 
 ```bash
 # copy the repo tree without git history
-npx degit ganeshray-curelo/node-express-graphql-boilerplate my-app
+npx degit ganeshray-curelo/node-express-graphql-boilerplate/template my-app
 ```
 
 or click **"Use this template"** on GitHub.
