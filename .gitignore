@@ -1,0 +1,10 @@
+node_modules/
+.env
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Prisma generated client
+generated/
+src/generated/
