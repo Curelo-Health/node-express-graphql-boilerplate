@@ -4,24 +4,20 @@
 /**
  * Scaffold CLI.
  *   npx node-express-graphql-boilerplate <target-dir>
- * Copies this template into <target-dir>, resets package metadata, and
- * initializes a fresh git repo. Dependency-free (Node built-ins only).
+ * Copies the bundled template/ tree into <target-dir>, sets the package name,
+ * restores dotfiles npm can't ship literally, and inits a git repo.
+ * Dependency-free (Node built-ins only).
  */
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const PACKAGE_ROOT = path.join(__dirname, '..');
+// Only the template/ payload is copied — never the scaffolder's own files.
+const TEMPLATE_ROOT = path.join(__dirname, '..', 'template');
 
-// Never copy these into the scaffolded project.
-const EXCLUDE = new Set([
-  'node_modules',
-  '.git',
-  '.env',
-  'coverage',
-  'bin', // the scaffold CLI itself
-  'plan.md', // template-authoring roadmap, not for consumers
-]);
+// npm cannot publish a file literally named `.gitignore`; it ships as
+// `_gitignore` and is restored to `.gitignore` in the scaffolded project.
+const RENAME_ON_COPY = { _gitignore: '.gitignore' };
 
 function fail(msg) {
   console.error(`\n  ✖ ${msg}\n`);
@@ -33,6 +29,9 @@ function main() {
   if (!targetArg) {
     fail('Usage: npx node-express-graphql-boilerplate <target-dir>');
   }
+  if (!fs.existsSync(TEMPLATE_ROOT)) {
+    fail('Bundled template/ is missing — reinstall the package.');
+  }
 
   const target = path.resolve(process.cwd(), targetArg);
   if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
@@ -42,18 +41,9 @@ function main() {
   console.log(`\n  Scaffolding into ${target} ...`);
   fs.mkdirSync(target, { recursive: true });
 
-  // Copy the template tree, skipping EXCLUDE entries at the repo root.
-  fs.cpSync(PACKAGE_ROOT, target, {
-    recursive: true,
-    filter: (src) => {
-      const rel = path.relative(PACKAGE_ROOT, src);
-      if (rel === '') return true;
-      const top = rel.split(path.sep)[0];
-      return !EXCLUDE.has(top);
-    },
-  });
-
-  rewritePackageJson(target, path.basename(target));
+  fs.cpSync(TEMPLATE_ROOT, target, { recursive: true });
+  restoreDotfiles(target);
+  setProjectName(target, path.basename(target));
 
   try {
     execSync('git init -q', { cwd: target, stdio: 'ignore' });
@@ -64,13 +54,20 @@ function main() {
   printNextSteps(targetArg);
 }
 
-function rewritePackageJson(target, name) {
+function restoreDotfiles(target) {
+  for (const [from, to] of Object.entries(RENAME_ON_COPY)) {
+    const src = path.join(target, from);
+    if (fs.existsSync(src)) {
+      fs.renameSync(src, path.join(target, to));
+    }
+  }
+}
+
+function setProjectName(target, name) {
   const pkgPath = path.join(target, 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
   pkg.name = name;
   pkg.version = '0.1.0';
-  delete pkg.bin; // scaffolded app is not itself a scaffolder
-  delete pkg.files;
   fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
 }
 

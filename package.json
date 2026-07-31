@@ -1,33 +1,25 @@
 {
   "name": "node-express-graphql-boilerplate",
-  "version": "1.0.0",
-  "description": "Universal Node.js + Express + GraphQL project structure",
-  "main": "src/server.js",
-  "type": "commonjs",
+  "version": "1.1.0",
+  "description": "Scaffold a Node.js + Express + GraphQL project with a battle-tested folder structure",
   "bin": {
-    "node-express-graphql-boilerplate": "bin/create.js"
+    "node-express-graphql-boilerplate": "bin/create.js",
+    "create-node-express-graphql": "bin/create.js"
   },
   "files": [
     "bin/",
-    "scripts/",
-    "src/",
-    "prisma/",
-    "docs/",
-    ".husky/",
-    ".github/",
-    ".eslintrc.js",
-    ".env.example",
-    ".gitignore",
+    "template/",
     "README.md"
   ],
   "keywords": [
     "boilerplate",
     "template",
+    "scaffold",
     "express",
     "graphql",
     "prisma",
     "node",
-    "scaffold"
+    "create"
   ],
   "license": "MIT",
   "author": "Ganesh Ray <ganesh.ray@curelohealth.com>",
@@ -37,39 +29,5 @@
   },
   "engines": {
     "node": ">=18"
-  },
-  "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "postinstall": "node scripts/postinstall.js",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio",
-    "lint": "eslint src --ext .js",
-    "test": "jest --runInBand --passWithNoTests",
-    "prepare": "husky"
-  },
-  "dependencies": {
-    "@graphql-tools/merge": "^9.0.0",
-    "@prisma/client": "^5.14.0",
-    "body-parser": "^1.20.2",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-async-handler": "^1.2.0",
-    "graphql": "^16.8.1",
-    "graphql-tag": "^2.12.6",
-    "graphql-yoga": "^5.3.1",
-    "helmet": "^7.1.0",
-    "morgan": "^1.10.0",
-    "winston": "^3.13.0"
-  },
-  "devDependencies": {
-    "eslint": "^8.57.0",
-    "husky": "^9.1.7",
-    "jest": "^29.7.0",
-    "nodemon": "^3.1.0",
-    "prisma": "^5.14.0",
-    "supertest": "^6.3.4"
   }
 }
