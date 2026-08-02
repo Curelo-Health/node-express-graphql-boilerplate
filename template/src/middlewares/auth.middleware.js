@@ -1,6 +1,6 @@
-const ApiError = require('../utils/ApiError');
-// const jwt = require('jsonwebtoken');
-// const config = require('../config');
+import ApiError from '../utils/ApiError.js';
+// import jwt from 'jsonwebtoken';
+// import config from '../config/index.js';
 
 /**
  * Example auth guard. Wire up your real token verification here.
@@ -21,4 +21,4 @@ const authGuard = (req, res, next) => {
   }
 };
 
-module.exports = authGuard;
+export default authGuard;

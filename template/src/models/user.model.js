@@ -1,4 +1,4 @@
-const prisma = require('../config/prisma');
+import prisma from '../config/prisma.js';
 
 /**
  * Data-access layer for the User resource.
@@ -17,4 +17,4 @@ const create = async (data) => {
   return prisma.user.create({ data });
 };
 
-module.exports = { findAll, findById, create };
+export default { findAll, findById, create };

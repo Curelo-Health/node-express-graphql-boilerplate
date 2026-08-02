@@ -6,6 +6,6 @@
  * graphql/user/ folder stays self-contained (schema + resolvers + service
  * together) without duplicating logic between REST and GraphQL.
  */
-const userService = require('../../services/user.service');
+import userService from '../../services/user.service.js';
 
-module.exports = userService;
+export default userService;

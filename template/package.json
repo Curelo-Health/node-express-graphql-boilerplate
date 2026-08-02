@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Node.js + Express + GraphQL service",
   "main": "src/server.js",
-  "type": "commonjs",
+  "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=18"
@@ -16,7 +16,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
     "lint": "eslint src --ext .js",
-    "test": "jest --runInBand --passWithNoTests",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --passWithNoTests",
     "prepare": "husky"
   },
   "dependencies": {

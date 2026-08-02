@@ -1,4 +1,4 @@
-const { gql } = require('graphql-tag');
+import gql from 'graphql-tag';
 
 // SDL for the Product domain. Register this in src/graphql/index.js.
 const productSchema = gql`
@@ -14,4 +14,4 @@ const productSchema = gql`
   }
 `;
 
-module.exports = productSchema;
+export default productSchema;

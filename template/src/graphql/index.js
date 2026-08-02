@@ -1,13 +1,13 @@
-const { createYoga, createSchema } = require('graphql-yoga');
-const { mergeTypeDefs, mergeResolvers } = require('@graphql-tools/merge');
+import { createYoga, createSchema } from 'graphql-yoga';
+import { mergeTypeDefs, mergeResolvers } from '@graphql-tools/merge';
 
-const userSchema = require('./user/user.schema');
-const userResolvers = require('./user/user.graphql');
-const productSchema = require('./product/product.schema');
-const productResolvers = require('./product/product.graphql');
+import userSchema from './user/user.schema.js';
+import userResolvers from './user/user.graphql.js';
+import productSchema from './product/product.schema.js';
+import productResolvers from './product/product.graphql.js';
 
-const config = require('../config');
-const logger = require('../utils/logger');
+import config from '../config/index.js';
+import logger from '../utils/logger.js';
 
 /**
  * Each resource gets its own graphql/<resource>/ folder:
@@ -41,4 +41,4 @@ function mountGraphQL(app) {
   logger.info(`GraphQL ready at ${config.graphql.path}`);
 }
 
-module.exports = mountGraphQL;
+export default mountGraphQL;

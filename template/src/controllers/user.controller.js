@@ -1,6 +1,6 @@
-const expressAsyncHandler = require('express-async-handler');
-const userService = require('../services/user.service');
-const ApiResponse = require('../utils/ApiResponse');
+import expressAsyncHandler from 'express-async-handler';
+import userService from '../services/user.service.js';
+import ApiResponse from '../utils/ApiResponse.js';
 
 const getUsers = expressAsyncHandler(async (req, res) => {
   const users = await userService.getAllUsers();
@@ -12,4 +12,4 @@ const getUser = expressAsyncHandler(async (req, res) => {
   return ApiResponse.success(res, user, 'User fetched');
 });
 
-module.exports = { getUsers, getUser };
+export default { getUsers, getUser };
