@@ -1,5 +1,5 @@
-const express = require('express');
-const userRoutes = require('./user.routes');
+import express from 'express';
+import userRoutes from './user.routes.js';
 
 const router = express.Router();
 
@@ -7,4 +7,4 @@ const router = express.Router();
 // This is the ONLY place other modules should import from for REST routes.
 router.use('/users', userRoutes);
 
-module.exports = router;
+export default router;

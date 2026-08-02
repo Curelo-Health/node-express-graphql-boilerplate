@@ -1,4 +1,4 @@
-const { gql } = require('graphql-tag');
+import gql from 'graphql-tag';
 
 // SDL for the User domain. Register this in src/graphql/index.js.
 const userSchema = gql`
@@ -13,4 +13,4 @@ const userSchema = gql`
   }
 `;
 
-module.exports = userSchema;
+export default userSchema;

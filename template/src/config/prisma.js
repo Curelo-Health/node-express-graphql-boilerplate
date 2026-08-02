@@ -1,5 +1,5 @@
-const { PrismaClient } = require('@prisma/client');
-const config = require('./index');
+import { PrismaClient } from '@prisma/client';
+import config from './index.js';
 
 /**
  * Single shared PrismaClient instance for the whole app.
@@ -18,4 +18,4 @@ if (config.env !== 'production') {
   globalForPrisma.__prisma = prisma;
 }
 
-module.exports = prisma;
+export default prisma;

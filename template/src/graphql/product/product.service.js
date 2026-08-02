@@ -5,9 +5,9 @@
  * file IS the single source of business logic for it — mirrors the role
  * src/services/*.service.js plays for resources shared with REST.
  */
-const ProductModel = require('../../models/product.model');
+import ProductModel from '../../models/product.model.js';
 
 const getAllProducts = async () => ProductModel.findAll();
 const getProductById = async (id) => ProductModel.findById(id);
 
-module.exports = { getAllProducts, getProductById };
+export default { getAllProducts, getProductById };

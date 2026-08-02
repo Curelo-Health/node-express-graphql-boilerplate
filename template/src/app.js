@@ -1,12 +1,12 @@
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
 
-const routes = require('./routes');
-const mountGraphQL = require('./graphql');
-const { errorConverter, errorHandler } = require('./middlewares/errorHandler');
-const ApiError = require('./utils/ApiError');
+import routes from './routes/index.js';
+import mountGraphQL from './graphql/index.js';
+import { errorConverter, errorHandler } from './middlewares/errorHandler.js';
+import ApiError from './utils/ApiError.js';
 
 const app = express();
 
@@ -30,4 +30,4 @@ app.use((req, res, next) => next(new ApiError(404, 'Not Found')));
 app.use(errorConverter);
 app.use(errorHandler);
 
-module.exports = { app, mountGraphQL };
+export { app, mountGraphQL };

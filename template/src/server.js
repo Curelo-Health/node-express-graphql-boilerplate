@@ -1,7 +1,7 @@
-const { app, mountGraphQL } = require('./app');
-const config = require('./config');
-const prisma = require('./config/prisma');
-const logger = require('./utils/logger');
+import { app, mountGraphQL } from './app.js';
+import config from './config/index.js';
+import prisma from './config/prisma.js';
+import logger from './utils/logger.js';
 
 async function start() {
   await prisma.$connect();

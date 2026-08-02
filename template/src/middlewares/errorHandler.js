@@ -1,6 +1,6 @@
-const config = require('../config');
-const logger = require('../utils/logger');
-const ApiError = require('../utils/ApiError');
+import config from '../config/index.js';
+import logger from '../utils/logger.js';
+import ApiError from '../utils/ApiError.js';
 
 // Converts unknown/thrown errors into a consistent ApiError shape
 const errorConverter = (err, req, res, next) => {
@@ -31,4 +31,4 @@ const errorHandler = (err, req, res, _next) => {
   });
 };
 
-module.exports = { errorConverter, errorHandler };
+export { errorConverter, errorHandler };

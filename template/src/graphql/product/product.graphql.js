@@ -1,4 +1,4 @@
-const productService = require('./product.service');
+import productService from './product.service.js';
 
 // Resolvers for the Product domain. Register this in src/graphql/index.js.
 const productResolvers = {
@@ -8,4 +8,4 @@ const productResolvers = {
   },
 };
 
-module.exports = productResolvers;
+export default productResolvers;

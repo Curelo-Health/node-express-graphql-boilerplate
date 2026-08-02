@@ -1,4 +1,4 @@
-const UserModel = require('../models/user.model');
+import UserModel from '../models/user.model.js';
 
 /**
  * Business logic lives here. Controllers and GraphQL resolvers
@@ -12,4 +12,4 @@ const getUserById = async (id) => {
   return UserModel.findById(id);
 };
 
-module.exports = { getAllUsers, getUserById };
+export default { getAllUsers, getUserById };

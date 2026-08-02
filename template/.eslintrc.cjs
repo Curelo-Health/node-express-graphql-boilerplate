@@ -14,7 +14,7 @@ module.exports = {
   },
   parserOptions: {
     ecmaVersion: 2022,
-    sourceType: 'script', // commonjs
+    sourceType: 'module', // ES modules ("type": "module")
   },
   extends: ['eslint:recommended'],
   rules: {

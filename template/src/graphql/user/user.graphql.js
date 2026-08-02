@@ -1,4 +1,4 @@
-const userService = require('./user.service');
+import userService from './user.service.js';
 
 // Resolvers for the User domain. Register this in src/graphql/index.js.
 const userResolvers = {
@@ -8,4 +8,4 @@ const userResolvers = {
   },
 };
 
-module.exports = userResolvers;
+export default userResolvers;
